@@ -1,0 +1,1 @@
+{ "mcpServers": { "ideas": { "command": "node", "args": ["/opt/notebook.js"] } } }

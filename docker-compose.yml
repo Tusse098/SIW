@@ -1,0 +1,22 @@
+# MySQL only. The app itself runs on the host so it can use your `claude` login.
+name: silly-ideas
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    command: --max-allowed-packet=128M
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:${DB_PORT}:3306"
+    volumes:
+      - mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      retries: 30
+volumes:
+  mysql:

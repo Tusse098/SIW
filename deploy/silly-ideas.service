@@ -1,0 +1,23 @@
+[Unit]
+Description=Silly Ideas, project notebook
+# WireGuard first: HOST may be this machine's address on the tunnel.
+After=network-online.target docker.service wg-quick@wg0.service
+Wants=network-online.target docker.service
+# Keep trying while MySQL starts after a reboot.
+StartLimitIntervalSec=0
+
+[Service]
+User=tusse
+WorkingDirectory=/home/tusse/websites/silly_projects_website
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node --env-file=.env server/index.js
+Restart=always
+RestartSec=3
+# Let the app close its own Claude containers before anything is killed.
+KillMode=mixed
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
