@@ -65,7 +65,8 @@ sudo systemctl enable --now silly-ideas
 journalctl -u silly-ideas -n 20      # logs, and the setup code on first start
 ```
 
-After changing the code or `.env`: `npm run build && sudo systemctl restart silly-ideas`.
+After changing the code or `.env`: `npm run deploy`. It makes sure MySQL is running, builds the site and restarts the
+app. If a step fails it stops there, and the app is not restarted.
 
 MySQL and the Claude window stay in Docker. The app doesn't, because it starts the Claude containers: inside
 Docker it would need the Docker socket, which gives full control of the machine.
@@ -74,6 +75,7 @@ Docker it would need the Docker socket, which gives full control of the machine.
 
 | | |
 | --- | --- |
+| `npm run deploy` | Put changes live: the only restart command you need |
 | `npm test` | Server tests, on a throwaway database |
 | `npm run dev:server` and `npm run dev` | Development, at http://localhost:5173 |
 | `npm run build:claude` | Also how you update Claude Code |

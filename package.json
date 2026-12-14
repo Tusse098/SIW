@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "scripts": {
     "test": "node --env-file=.env --test test/server.test.js",
+    "deploy": "docker compose up -d --wait && npm run build && sudo systemctl restart silly-ideas",
     "dev": "vite",
     "build": "vite build",
     "start": "node --env-file=.env server/index.js",
